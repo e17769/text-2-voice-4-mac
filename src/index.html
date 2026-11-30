@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speak</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="window">
+  <header class="titlebar">
+    <div class="title"><img src="icon.svg" alt="" width="22" height="22"> Speak</div>
+    <div class="tools">
+      <button id="paste" class="btn" title="Paste from Clipboard">Paste</button>
+      <button id="clear" class="btn" title="Clear Text">Clear</button>
+      <button id="openSettings" class="btn icon" title="Voice &amp; Speech Settings (⌘,)" aria-label="Settings">⚙︎</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <textarea id="editor" placeholder="Paste or type text to read aloud…" spellcheck="false" autofocus></textarea>
+    <div id="reader" class="reader" hidden></div>
+  </main>
+
+  <footer class="bar">
+    <div class="stats"><span id="stats">0 characters · 0 words</span><span id="eta">~0 sec</span></div>
+    <div class="transport">
+      <button id="back" class="round" title="Previous sentence" aria-label="Previous sentence">⏮</button>
+      <button id="play" class="round primary" title="Play / Pause (⌘↵)" aria-label="Play">▶</button>
+      <button id="stop" class="round" title="Stop (Esc)" aria-label="Stop">⏹</button>
+      <button id="fwd" class="round" title="Next sentence" aria-label="Next sentence">⏭</button>
+    </div>
+    <div class="progress"><input id="progress" type="range" min="0" max="1000" value="0" disabled aria-label="Progress"><span id="pos"></span></div>
+  </footer>
+</div>
+
+<dialog id="settings">
+  <form method="dialog" class="sheet">
+    <h2>Voice &amp; Speech</h2>
+
+    <section class="group">
+      <label class="row"><span>Speed</span><input id="rate" type="range" min="0.5" max="2.5" step="0.05"><output id="rateOut"></output></label>
+      <div class="pills" id="presets"></div>
+      <label class="row"><span>Pitch</span><input id="pitch" type="range" min="0.5" max="2" step="0.05"><output id="pitchOut"></output></label>
+      <label class="row"><span>Volume</span><input id="volume" type="range" min="0" max="100" step="1"><output id="volumeOut"></output></label>
+      <div class="row"><span>Appearance</span>
+        <div class="seg" id="theme"><button type="button" data-v="system">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>
+      </div>
+    </section>
+
+    <section class="group voices">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search voices (Samantha, Daniel, Siri…)">
+        <select id="lang"></select>
+        <label class="chk"><input type="checkbox" id="localOnly"> Local only</label>
+      </div>
+      <div id="voiceList" class="voice-list"></div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="reset" class="btn">Reset to macOS Defaults</button>
+      <button type="button" id="testTop" class="btn">Test Voice</button>
+      <button value="close" class="btn accent">Done</button>
+    </div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

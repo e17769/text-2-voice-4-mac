@@ -1,0 +1,7 @@
+services:
+  tts:
+    build: .
+    container_name: text-2-voice
+    ports:
+      - "${PORT:-48217}:80"
+    restart: unless-stopped
